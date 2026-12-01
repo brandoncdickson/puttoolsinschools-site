@@ -85,7 +85,7 @@
   opacity: var(--focus, 1); transform: scale(calc(.94 + var(--focus, 1) * .06));
   transform-origin: center;
 }
-.tour.is-pinned .tour-duo { grid-template-columns: 1fr 1fr; }
+
 .tour.is-pinned .tour-bar {
   display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--line);
 }
@@ -101,8 +101,6 @@
   .tour:not(.is-pinned) .tour-panel .grid-3 { margin-top: 18px !important; gap: 10px; }
   .tour:not(.is-pinned) .tour-panel .lead { margin-bottom: 0; }
   .tour:not(.is-pinned) .tour-panel .trade-art { max-width: 180px; }
-  .tour:not(.is-pinned) .tour-duo .cta-band, .tour:not(.is-pinned) .tour-duo .panel { padding: 22px; }
-  .tour:not(.is-pinned) .tour-duo .lead { font-size: .95rem; }
 }
 
 /* ---------- Photos in the tour ---------- */
@@ -144,3 +142,9 @@
   .photo-ribbon-track { animation: none; }
   .photo-ribbon-set[aria-hidden="true"] { display: none; }
 }
+
+/* ---------- Get involved: its own section under the tour ---------- */
+.involve { padding: clamp(56px, 8vw, 100px) 0; }
+.involve .tour-duo { margin-top: 36px; }
+.involve .tour-duo .panel h2, .involve .tour-duo .cta-band h2 { font-size: clamp(1.6rem, 3vw, 2.4rem) !important; }
+@media (min-width: 900px) { .tour-duo { grid-template-columns: 1fr 1fr; } }
