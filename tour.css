@@ -3,7 +3,7 @@
    tour.js adds .is-pinned on larger screens: the stage pins and vertical
    scrolling moves the panels sideways. Loaded only on index.html. */
 
-.tour { position: relative; background: var(--bg-2); border-block: 1px solid var(--line); padding: 56px 0 48px; }
+.tour { position: relative; background-color: var(--bg-2); border-block: 1px solid var(--line); padding: 56px 0 48px; }
 
 .tour-head {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -125,7 +125,7 @@
 }
 
 /* ---------- Photo ribbon: a slow-moving strip of event photos ---------- */
-.photo-ribbon { overflow: hidden; padding: 44px 0 8px; background: var(--bg); }
+.photo-ribbon { overflow: hidden; padding: 44px 0 8px; }
 .photo-ribbon-track { display: flex; width: max-content; animation: ribbon 60s linear infinite; }
 .photo-ribbon:hover .photo-ribbon-track { animation-play-state: paused; }
 .photo-ribbon-set { display: flex; align-items: center; gap: 18px; padding-right: 18px; }
@@ -148,3 +148,15 @@
 .involve .tour-duo { margin-top: 36px; }
 .involve .tour-duo .panel h2, .involve .tour-duo .cta-band h2 { font-size: clamp(1.6rem, 3vw, 2.4rem) !important; }
 @media (min-width: 900px) { .tour-duo { grid-template-columns: 1fr 1fr; } }
+
+/* Blueprint backdrop continues behind the tour (same layers as body in styles.css) */
+.tour {
+  background-image:
+    url("images/blueprint.svg"),
+    linear-gradient(rgba(159, 180, 198, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159, 180, 198, 0.045) 1px, transparent 1px);
+  background-size: 960px 960px, 32px 32px, 32px 32px;
+  background-position: center top;
+  background-attachment: fixed;
+}
+@media (max-width: 860px) { .tour { background-size: 640px 640px, 24px 24px, 24px 24px; background-attachment: scroll; } }

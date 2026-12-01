@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 960 960" fill="none" stroke="#9fb4c6" stroke-opacity=".18" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+<style>text{font:11px ui-monospace,Menlo,Consolas,monospace;fill:#9fb4c6;fill-opacity:.2;stroke:none;letter-spacing:.08em}</style>
+<g transform="translate(70 90) rotate(-8) scale(8)" stroke-width="0.188"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></g>
+<g transform="translate(640 60) rotate(12) scale(7.5)" stroke-width="0.200"><path d="M14 4l6 6-3 3-6-6z M11 7l-7 7 3 3 7-7"/></g>
+<g transform="translate(560 650) rotate(95) scale(6)" stroke-width="0.250"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></g>
+<g transform="translate(120 640) rotate(-28) scale(6)" stroke-width="0.250"><path d="M14 4l6 6-3 3-6-6z M11 7l-7 7 3 3 7-7"/></g>
+<!-- house elevation with dimensions -->
+<g transform="translate(330 250)"><path d="M0 110L120 20l120 90v130H0z M90 240v-70h60v70 M30 150h40v40H30z M170 150h40v40h-40z M120 20v-22 M0 110l-18 13 M240 110l18 13"/>
+<path stroke-dasharray="5 6" d="M-30 240h300 M120 20V240"/></g>
+<path d="M330 520H570 M330 513v14 M570 513v14 M330 520l8 -4 M330 520l8 4 M570 520l-8 -4 M570 520l-8 4"/><text x="450.0" y="512" text-anchor="middle">24'-0&quot;</text>
+<g transform="translate(600 250) rotate(90)"><path d="M20 0H240 M20 -7v14 M240 -7v14 M20 0l8 -4 M20 0l8 4 M240 0l-8 -4 M240 0l-8 4"/><text x="130.0" y="-8" text-anchor="middle">9'-0&quot;</text></g>
+<!-- gear -->
+<g transform="translate(790 420)"><circle r="62" stroke-dasharray="10 9"/><circle r="44"/><circle r="14"/><path d="M-80 0h160 M0 -80v160" stroke-dasharray="3 7"/></g>
+<text x="790" y="520" text-anchor="middle">R 2-1/2&quot;</text>
+<!-- tape / ruler -->
+<g transform="translate(40 420) rotate(-6)"><rect x="30" y="0" width="320" height="34" rx="3"/><path d="M40 0v16"/><path d="M54 0v9"/><path d="M68 0v9"/><path d="M82 0v9"/><path d="M96 0v16"/><path d="M110 0v9"/><path d="M124 0v9"/><path d="M138 0v9"/><path d="M152 0v16"/><path d="M166 0v9"/><path d="M180 0v9"/><path d="M194 0v9"/><path d="M208 0v16"/><path d="M222 0v9"/><path d="M236 0v9"/><path d="M250 0v9"/><path d="M264 0v16"/><path d="M278 0v9"/><path d="M292 0v9"/><path d="M306 0v9"/><path d="M320 0v16"/><path d="M334 0v9"/></g>
+<!-- set square -->
+<g transform="translate(700 720)"><path d="M0 170V0l170 170z M34 136V82l54 54z"/><path d="M0 150h20v20"/></g>
+<text x="760" y="910">45&#176;</text>
+<!-- hand saw -->
+<g transform="translate(250 800) rotate(-10)"><path d="M0 0H240L250 18 L20 30 L28 18 L36 30 L44 18 L52 30 L60 18 L68 30 L76 18 L84 30 L92 18 L100 30 L108 18 L116 30 L124 18 L132 30 L140 18 L148 30 L156 18 L164 30 L172 18 L180 30 L188 18 L196 30 L204 18 L212 30 L220 18 L20 30z"/><path d="M240 0c40 -14 70 0 70 26s-36 30 -60 -8 M262 14h28"/></g>
+<!-- bolt heads and screws -->
+<g transform="translate(250 130)"><path d="M0 -26l22.5 13v26L0 26l-22.5 -13v-26z"/><circle r="11"/></g>
+<g transform="translate(880 180)"><circle r="20"/><path d="M-12 -12l24 24 M-12 12l24 -24"/></g>
+<g transform="translate(60 880)"><circle r="16"/><path d="M-10 0h20"/></g>
+<path d="M471 40h18 M480 31v18"/><circle cx="480" cy="40" r="4"/><path d="M31 300h18 M40 291v18"/><circle cx="40" cy="300" r="4"/><path d="M911 620h18 M920 611v18"/><circle cx="920" cy="620" r="4"/><path d="M471 930h18 M480 921v18"/><circle cx="480" cy="930" r="4"/>
+<path d="M60 560H250 M60 553v14 M250 553v14 M60 560l8 -4 M60 560l8 4 M250 560l-8 -4 M250 560l-8 4"/><text x="155.0" y="552" text-anchor="middle">3/4&quot; PLY</text>
+<text x="690" y="235">SECTION A-A</text>
+<text x="60" y="230">SCALE 1/4&quot; = 1'-0&quot;</text>
+</svg>

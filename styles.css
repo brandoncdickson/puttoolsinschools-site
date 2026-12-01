@@ -641,3 +641,17 @@ details.faq p { margin: 14px 0 0; max-width: 70ch; }
   .split-word > span { transform: none; }
   .glow { display: none; }
 }
+
+/* ---------- Blueprint backdrop: faint drafting grid and tool outlines behind every page ---------- */
+body, .muted-bg {
+  background-image:
+    url("images/blueprint.svg"),
+    linear-gradient(rgba(159, 180, 198, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159, 180, 198, 0.045) 1px, transparent 1px);
+  background-size: 960px 960px, 32px 32px, 32px 32px;
+  background-position: center top;
+  background-attachment: fixed;
+}
+@media (max-width: 860px) {
+  body, .muted-bg { background-size: 640px 640px, 24px 24px, 24px 24px; background-attachment: scroll; }
+}
