@@ -5,13 +5,17 @@
   var story = document.querySelector("[data-story]");
   if (!story) return;
 
-  // Share of each step's scroll that is a pause before the next photo wipes in.
-  var HOLD = 0.35;
-
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var beats = Array.prototype.slice.call(story.querySelectorAll(".story-beat"));
   var bar = story.querySelector(".story-progress span");
   var dotsWrap = story.querySelector(".story-dots");
+
+  // Give each step a blurred copy of its own photo as the backdrop.
+  beats.forEach(function (beat) {
+    var bg = beat.querySelector(".story-beat-bg");
+    var img = bg && bg.querySelector("img");
+    if (img && img.getAttribute("src")) bg.style.setProperty("--img", 'url("' + img.getAttribute("src") + '")');
+  });
 
   // Split each headline into words so they can light up one by one.
   beats.forEach(function (beat) {
@@ -33,7 +37,7 @@
       b.setAttribute("aria-label", "Go to step " + (i + 1));
       b.addEventListener("click", function () {
         var total = story.offsetHeight - window.innerHeight;
-        var top = story.offsetTop + (total * i) / Math.max(beats.length - 1, 1);
+        var top = story.offsetTop + (total * (i + 0.8)) / beats.length;
         window.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
       });
       dotsWrap.appendChild(b);
@@ -43,36 +47,36 @@
   // Reduced motion: the CSS shows every beat in normal flow, so nothing to drive.
   if (reduce) return;
 
+  // Each step gets its own stretch of scrolling, split into four parts:
+  // the photo wipes in, the photo is shown on its own, the text arrives, then it holds.
+  var WIPE_END = 0.28, CLEAR_END = 0.48, COPY_END = 0.68;
+
+  function clamp01(v) { return Math.min(Math.max(v, 0), 1); }
+
   function update() {
     var rect = story.getBoundingClientRect();
     var total = story.offsetHeight - window.innerHeight;
-    var p = Math.min(Math.max(-rect.top / (total || 1), 0), 1);
+    var p = clamp01(-rect.top / (total || 1));
     if (bar) bar.style.width = (p * 100).toFixed(1) + "%";
 
-    // x runs from 0 (first beat) to beats.length - 1 (last beat).
-    var x = p * (beats.length - 1);
+    var x = p * beats.length;
     var current = 0;
 
     beats.forEach(function (beat, i) {
-      // Beat 0 is always in place. Later beats wipe in over the previous one.
-      var t = i === 0 ? 1 : Math.min(Math.max((x - (i - 1) - HOLD) / (1 - HOLD), 0), 1);
-      beat.style.setProperty("--wipe", t.toFixed(3));
+      var u = x - i;                                  // progress through this step's stretch
+      var wipe = i === 0 ? 1 : clamp01(u / WIPE_END);
+      var copy = clamp01((u - CLEAR_END) / (COPY_END - CLEAR_END));
+      beat.style.setProperty("--wipe", wipe.toFixed(3));
+      beat.style.setProperty("--copy", copy.toFixed(3));
       beat.style.zIndex = String(i + 1);
-      beat.style.visibility = t > 0 ? "visible" : "hidden";
+      beat.style.visibility = wipe > 0 ? "visible" : "hidden";
 
-      // Copy fades in during the second half of the wipe.
-      var copy = Math.min(Math.max((t - 0.5) / 0.5, 0), 1);
-      var copyEl = beat.querySelector(".story-beat-copy");
-      if (copyEl) copyEl.style.setProperty("--copy", copy.toFixed(3));
-
-      // Words light up one at a time as the copy arrives.
       var words = beat._words || [];
       words.forEach(function (w, k) {
-        var threshold = 0.5 + (k / Math.max(words.length, 1)) * 0.5;
-        w.classList.toggle("is-lit", t >= 1 || (t > 0.5 && t >= threshold));
+        w.classList.toggle("is-lit", copy >= (k + 1) / (words.length + 1));
       });
 
-      if (t >= 0.5) current = i;
+      if (u >= 0) current = i;
     });
 
     if (dotsWrap) {
