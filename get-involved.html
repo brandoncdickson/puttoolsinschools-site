@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="kit.css">
   <script src="main.js?v=9" defer></script>
   <script src="effects.js?v=9" defer></script>
 </head>
@@ -41,9 +42,10 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero has-photo">
       <div aria-hidden="true" style="position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(80px);opacity:.28;top:-25%;right:-15%;background:radial-gradient(circle,var(--accent),transparent 60%);z-index:-1"></div>
       <div class="wrap">
+        <div class="hero-text">
         <p class="crumbs"><a href="index.html">Home</a> / Get involved</p>
         <p class="eyebrow">Get involved</p>
         <h1>Give, volunteer, sponsor, <span class="grad-text">or teach.</span></h1>
@@ -54,6 +56,8 @@
           <a class="btn btn-ghost" href="#sponsor">Sponsor</a>
           <a class="btn btn-ghost" href="#industry">Industry sign-up</a>
         </div>
+        </div>
+        <figure class="hero-photo"><img src="images/ribbon-4.jpg" alt="Students looking under the hood of a car with a technician" width="1000" height="999"></figure>
       </div>
     </section>
 
@@ -81,6 +85,7 @@
       <div class="wrap">
         <div class="grid-3">
           <article class="card reveal" id="volunteer">
+            <img class="card-photo" src="images/ribbon-2.jpg" alt="Students in safety goggles using cordless drills with a volunteer" width="960" height="652" loading="lazy">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7a3 3 0 1 0 6 0 3 3 0 0 0-6 0"/><path d="M3 21v-1a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v1"/></svg></div>
             <span class="tag">Volunteer</span>
             <h3>Share your skills</h3>
@@ -88,6 +93,7 @@
             <a class="more" href="https://www.puttoolsinschools.org/support">Volunteer sign-up <span aria-hidden="true">&rarr;</span></a>
           </article>
           <article class="card reveal" style="--d:120ms" id="sponsor">
+            <img class="card-photo" src="images/story-2.jpg" alt="Students in hi-vis shirts at a masonry training site" width="1200" height="900" loading="lazy">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
             <span class="tag">Sponsor</span>
             <h3>Back the mission</h3>
@@ -95,6 +101,7 @@
             <a class="more" href="https://www.puttoolsinschools.org/support">Sponsor now <span aria-hidden="true">&rarr;</span></a>
           </article>
           <article class="card reveal" style="--d:240ms" id="industry">
+            <img class="card-photo" src="images/ribbon-3.jpg" alt="Construction professionals showing a student a model at a school table" width="750" height="743" loading="lazy">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
             <span class="tag">Industry leaders</span>
             <h3>Bring your trade to a Career Day</h3>

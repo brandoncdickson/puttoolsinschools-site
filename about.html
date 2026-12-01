@@ -12,6 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="kit.css">
+  <script src="kit.js" defer></script>
   <script src="main.js?v=9" defer></script>
   <script src="effects.js?v=9" defer></script>
 </head>
@@ -41,13 +43,16 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero has-photo">
       <div aria-hidden="true" style="position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(80px);opacity:.25;top:-30%;right:-20%;background:radial-gradient(circle,var(--accent-3),transparent 60%);z-index:-1"></div>
       <div class="wrap">
+        <div class="hero-text">
         <p class="crumbs"><a href="index.html">Home</a> / About</p>
         <p class="eyebrow">About us</p>
         <h1>Connecting students to careers in <span class="grad-text">the trades.</span></h1>
         <p class="lead reveal" style="margin-top:24px">We are a volunteer group of individuals and companies in Charlotte, North Carolina. We show young people the career opportunities in the trades, and invite others to get involved in their education.</p>
+        </div>
+        <figure class="hero-photo"><img src="images/ribbon-1.jpg" alt="Students in hard hats at a building site" width="1000" height="750"></figure>
       </div>
     </section>
 
@@ -57,30 +62,39 @@
           <p class="eyebrow">Our mission</p>
           <h2 data-letters>What we set out to do</h2>
         </div>
-        <div class="steps" style="margin-top:50px">
-          <div class="step reveal"><div class="n">01</div><div><h3>Introduce the trades</h3><p>Introduce local students to construction, automotive, and manufacturing trades through events at schools and community centers.</p></div></div>
-          <div class="step reveal"><div class="n">02</div><div><h3>Hands-on with real tools</h3><p>Give students hands-on experience with tools, taught by industry professionals.</p></div></div>
-          <div class="step reveal"><div class="n">03</div><div><h3>Connect to careers</h3><p>Connect students with local companies for career opportunities, and inspire them to discover their God-given gifts and a path that brings purpose and happiness.</p></div></div>
+        <div class="grid-3" style="margin-top:50px">
+          <article class="card reveal"><img class="card-photo" src="images/mission-introduce.jpg" alt="A student trying a pipe tool at a school gym career day" width="1000" height="750" loading="lazy"><span class="tag">01</span><h3>Introduce the trades</h3><p>Introduce local students to construction, automotive, and manufacturing trades through events at schools and community centers.</p></article>
+          <article class="card reveal" style="--d:120ms"><img class="card-photo" src="images/mission-hands-on.jpg" alt="Students at a workbench covered with hand tools" width="1000" height="750" loading="lazy"><span class="tag">02</span><h3>Hands-on with real tools</h3><p>Give students hands-on experience with tools, taught by industry professionals.</p></article>
+          <article class="card reveal" style="--d:240ms"><img class="card-photo" src="images/mission-connect.jpg" alt="Apprentices and employers on stage at an apprenticeship ceremony" width="1000" height="750" loading="lazy"><span class="tag">03</span><h3>Connect to careers</h3><p>Connect students with local companies for career opportunities, and inspire them to discover their God-given gifts and a path that brings purpose and happiness.</p></article>
         </div>
       </div>
     </section>
 
     <section class="section muted-bg">
       <svg class="gear g-r" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="50" cy="50" r="46" stroke-dasharray="4 6"/><circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="12"/></svg>
-      <div class="wrap" style="max-width:900px">
+      <div class="wrap">
         <div class="center reveal">
           <p class="eyebrow">Our story</p>
           <h2 data-letters>From a radio campaign to a full calendar</h2>
         </div>
-        <ol class="timeline">
-          <li class="reveal"><span class="yr grad-text">2018</span><h3>It starts on the radio</h3><p>Ray Terry, a 54-year veteran of residential construction and host of About Your House Radio for 34 years, launches an awareness campaign about the labor shortage and the image of the trades. The radio show becomes its voice.</p></li>
-          <li class="reveal"><span class="yr grad-text">2019&ndash;2020</span><h3>The first club and Career Days</h3><p>An after-school carpentry club at Eastway Middle School builds and installs birdhouses, then picnic tables. Five Trades Career Days at Butler and East Mecklenburg High Schools bring 5 to 10 companies each, until the pandemic puts everything on hold.</p></li>
-          <li class="reveal"><span class="yr grad-text">2021</span><h3>A nonprofit is born</h3><p>Put Tools In Schools becomes a 501(c)(3) nonprofit.</p></li>
-          <li class="reveal"><span class="yr grad-text">2022</span><h3>Gathering steam</h3><p>About 11 events, including a public Trades Career Day with Titan Solar that brought together 16 companies.</p></li>
-          <li class="reveal"><span class="yr grad-text">2023</span><h3>A board takes shape</h3><p>About eight events, including a public day at Compton's Automotive. A formation meeting in August draws 28 people, and the first official board meeting follows in September.</p></li>
-          <li class="reveal"><span class="yr grad-text">2024</span><h3>Expanding alliances</h3><p>Events at Parkwood High School, Northwest School of the Arts, and the Apprenticeship Academy of Union County, plus regular sessions with Center 360 and West Boulevard Ministry.</p></li>
-          <li class="reveal"><span class="yr grad-text">2025</span><h3>Growing the reach</h3><p>Plans to take the mobile program to elementary schools and home school networks, expand into the NC Southwest District 6 counties, and build the S.H.E.D. building competition with Connect For Success.</p></li>
-          <li class="reveal"><span class="yr grad-text">2026</span><h3>A full fall calendar</h3><p>17 events on the fall calendar across Charlotte-area schools, plus Saturday Tool Time sessions at the Tool Box.</p></li>
+      </div>
+      <div class="rail" data-rail>
+        <div class="rail-head">
+          <div class="rail-bar" aria-hidden="true"><span></span></div>
+          <div class="rail-arrows">
+            <button type="button" data-rail-prev aria-label="Earlier years">&larr;</button>
+            <button type="button" data-rail-next aria-label="Later years">&rarr;</button>
+          </div>
+        </div>
+        <ol class="rail-track yearline">
+          <li><span class="yr grad-text">2018</span><h3>It starts on the radio</h3><p>Ray Terry, a 54-year veteran of residential construction and host of About Your House Radio for 34 years, launches an awareness campaign about the labor shortage and the image of the trades. The radio show becomes its voice.</p></li>
+          <li><span class="yr grad-text">2019&ndash;2020</span><h3>The first club and Career Days</h3><p>An after-school carpentry club at Eastway Middle School builds and installs birdhouses, then picnic tables. Five Trades Career Days at Butler and East Mecklenburg High Schools bring 5 to 10 companies each, until the pandemic puts everything on hold.</p></li>
+          <li><span class="yr grad-text">2021</span><h3>A nonprofit is born</h3><p>Put Tools In Schools becomes a 501(c)(3) nonprofit.</p></li>
+          <li><span class="yr grad-text">2022</span><h3>Gathering steam</h3><p>About 11 events, including a public Trades Career Day with Titan Solar that brought together 16 companies.</p></li>
+          <li><span class="yr grad-text">2023</span><h3>A board takes shape</h3><p>About eight events, including a public day at Compton's Automotive. A formation meeting in August draws 28 people, and the first official board meeting follows in September.</p></li>
+          <li><span class="yr grad-text">2024</span><h3>Expanding alliances</h3><p>Events at Parkwood High School, Northwest School of the Arts, and the Apprenticeship Academy of Union County, plus regular sessions with Center 360 and West Boulevard Ministry.</p></li>
+          <li><span class="yr grad-text">2025</span><h3>Growing the reach</h3><p>Plans to take the mobile program to elementary schools and home school networks, expand into the NC Southwest District 6 counties, and build the S.H.E.D. building competition with Connect For Success.</p></li>
+          <li><span class="yr grad-text">2026</span><h3>A full fall calendar</h3><p>17 events on the fall calendar across Charlotte-area schools, plus Saturday Tool Time sessions at the Tool Box.</p></li>
         </ol>
       </div>
     </section>
@@ -119,9 +133,12 @@
             <a class="btn btn-ghost" href="https://www.puttoolsinschools.org/studio-2">See our sponsors</a>
           </div>
         </div>
-        <div class="panel reveal" style="--d:150ms">
-          <p class="quote">&ldquo;We must change the image of working with your hands and tools.&rdquo;</p>
-          <p class="quote-by">Put Tools In Schools, after a Mint Hill Middle School Career Day</p>
+        <div class="side-stack reveal" style="--d:150ms">
+          <img class="side-photo" src="images/story-2.jpg" alt="Students in hi-vis shirts at a masonry training site" width="1200" height="900" loading="lazy">
+          <div class="panel">
+            <p class="quote">&ldquo;We must change the image of working with your hands and tools.&rdquo;</p>
+            <p class="quote-by">Put Tools In Schools, after a Mint Hill Middle School Career Day</p>
+          </div>
         </div>
       </div>
     </section>

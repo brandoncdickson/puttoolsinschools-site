@@ -19,6 +19,8 @@ Shared styles are in `styles.css`. Behaviour (menu, reveals, counters, form chec
 
 The home page also loads four files of its own: `story.css` and `story.js` run the pinned photo story near the top, and `tour.css` and `tour.js` lay the sections below it (mission, trades, radio, news, giving) side by side. On screens at least 900px wide the tour pins and scrolling moves it sideways; on phones, and when a visitor has reduced motion turned on, it is a swipeable row. The story photos are in `images/`.
 
+Every page loads `kit.css`, which holds the shared photo pieces: the photo beside each page heading, photos on cards, the moving photo ribbon, and sideways rails. `kit.js` runs the rails (the About timeline). The Programs page reuses `tour.css` and `tour.js` to show the programs side by side.
+
 ## Updating styles or scripts
 
 Every page loads `styles.css?v=9`, `main.js?v=9`, and `effects.js?v=9`, and the home and events pages also load `events.js?v=9`. When you change any of those files, raise the number in every page (for example to `?v=10`). Otherwise browsers can mix new HTML with a cached old stylesheet and the layout breaks.

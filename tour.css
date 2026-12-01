@@ -106,7 +106,7 @@
 /* ---------- Photos in the tour ---------- */
 .tour-panel .card-photo {
   display: block; width: calc(100% + 44px); max-width: none; margin: -22px -22px 16px;
-  height: 140px; object-fit: cover;
+  height: auto; aspect-ratio: 2 / 1; object-fit: cover;
 }
 .tour-panel .card:has(.card-photo) .icon { display: none; }
 .tour-radio { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: stretch; }
@@ -122,25 +122,6 @@
   .tour:not(.is-pinned) .tour-panel .card:has(.card-photo) .more { grid-column: 1 / -1; }
   .tour:not(.is-pinned) .tour-panel .card:has(.card-photo) p { margin-top: 12px; }
   .tour-radio-photo { max-height: 200px; }
-}
-
-/* ---------- Photo ribbon: a slow-moving strip of event photos ---------- */
-.photo-ribbon { overflow: hidden; padding: 44px 0 8px; }
-.photo-ribbon-track { display: flex; width: max-content; animation: ribbon 60s linear infinite; }
-.photo-ribbon:hover .photo-ribbon-track { animation-play-state: paused; }
-.photo-ribbon-set { display: flex; align-items: center; gap: 18px; padding-right: 18px; }
-.photo-ribbon img {
-  height: clamp(150px, 24vw, 250px); width: auto; border-radius: var(--radius); border: 1px solid var(--line);
-  transition: transform .5s var(--ease);
-}
-.photo-ribbon img:nth-child(odd) { transform: translateY(-10px) rotate(-1.2deg); }
-.photo-ribbon img:nth-child(even) { transform: translateY(10px) rotate(1deg); }
-.photo-ribbon img:hover { transform: scale(1.04); }
-@keyframes ribbon { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .photo-ribbon { overflow-x: auto; }
-  .photo-ribbon-track { animation: none; }
-  .photo-ribbon-set[aria-hidden="true"] { display: none; }
 }
 
 /* ---------- Get involved: its own section under the tour ---------- */
@@ -160,3 +141,14 @@
   background-attachment: fixed;
 }
 @media (max-width: 860px) { .tour { background-size: 640px 640px, 24px 24px, 24px 24px; background-attachment: scroll; } }
+
+/* ---------- Program panels (programs.html) ---------- */
+.tour-panel .split { gap: clamp(20px, 3vw, 48px); }
+.tour-panel .side-photo { max-height: 30vh; width: auto; max-width: 100%; justify-self: center; }
+.tour-panel .side-stack .panel { padding: 20px 24px; border-radius: 20px; }
+.tour-panel .checklist { margin-top: 14px; gap: 9px; font-size: .95rem; }
+.tour-panel .tag-cloud { margin-top: 12px; gap: 8px; }
+.tour-panel .tag-cloud span { padding: 8px 12px; font-size: .85rem; }
+.tour-panel .btn-row { margin-top: 18px; }
+.tour-panel > .wrap.split { width: 100%; }
+.tour.is-pinned .tour-panel > .wrap.split { width: min(var(--maxw), 100% - var(--gutter) * 2); }

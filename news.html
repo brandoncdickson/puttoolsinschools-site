@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="kit.css">
   <script src="main.js?v=9" defer></script>
   <script src="effects.js?v=9" defer></script>
 </head>
@@ -41,13 +42,16 @@
   </header>
 
   <main id="main">
-    <section class="page-hero">
+    <section class="page-hero has-photo">
       <div aria-hidden="true" style="position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(80px);opacity:.22;top:-25%;right:-20%;background:radial-gradient(circle,var(--accent-2),transparent 60%);z-index:-1"></div>
       <div class="wrap">
+        <div class="hero-text">
         <p class="crumbs"><a href="index.html">Home</a> / News</p>
         <p class="eyebrow">News &amp; resources</p>
         <h1>Stories from <span class="grad-text">the trades.</span></h1>
         <p class="lead reveal" style="margin-top:24px">Career Days, apprentices, partners, and the people building careers with their hands.</p>
+        </div>
+        <figure class="hero-photo"><img src="images/interview.jpg" alt="A man in a hat interviewing a woman in a warehouse, seen past a video camera" width="1000" height="739"></figure>
       </div>
     </section>
 
@@ -74,6 +78,26 @@
       </div>
     </section>
 
+    <section class="photo-ribbon" aria-label="Photos from the field">
+      <div class="photo-ribbon-track">
+        <div class="photo-ribbon-set">
+          <img src="images/mission-connect.jpg" alt="Apprentices and employers on stage at an apprenticeship ceremony" width="1000" height="750" loading="lazy">
+          <img src="images/ribbon-5.jpg" alt="Students working around a table in a workshop" width="750" height="1000" loading="lazy">
+          <img src="images/story-4.jpg" alt="Students in hard hats in front of a house under construction" width="1200" height="900" loading="lazy">
+          <img src="images/mission-hands-on.jpg" alt="Students at a workbench covered with hand tools" width="1000" height="750" loading="lazy">
+          <img src="images/ribbon-6.jpg" alt="A workshop with workbenches, tool chests and a Put Tools In Schools table" width="1000" height="650" loading="lazy">
+          <img src="images/story-1.jpg" alt="Students watching and trying an equipment simulator at a school event" width="1200" height="900" loading="lazy">
+        </div>
+        <div class="photo-ribbon-set" aria-hidden="true">
+          <img src="images/mission-connect.jpg" alt="" width="1000" height="750" loading="lazy">
+          <img src="images/ribbon-5.jpg" alt="" width="750" height="1000" loading="lazy">
+          <img src="images/story-4.jpg" alt="" width="1200" height="900" loading="lazy">
+          <img src="images/mission-hands-on.jpg" alt="" width="1000" height="750" loading="lazy">
+          <img src="images/ribbon-6.jpg" alt="" width="1000" height="650" loading="lazy">
+          <img src="images/story-1.jpg" alt="" width="1200" height="900" loading="lazy">
+        </div>
+      </div>
+    </section>
     <section class="section muted-bg" id="resources">
       <div class="wrap split">
         <div class="reveal">

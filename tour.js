@@ -17,7 +17,7 @@
 
   var STEP = 0.75;   // viewport heights of scrolling per panel
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var roomy = window.matchMedia("(min-width: 900px) and (min-height: 680px)");
+  var roomy = window.matchMedia("(min-width: 900px) and (min-height: 800px)");
   var pinned = false;
   var active = 0;
   var settleTimer = null;
