@@ -1,42 +1,55 @@
-/* Homepage scroll story: full-bleed beats. Loaded only on index.html. */
+/* Homepage scroll story: a pinned stage with full-bleed beats that wipe in as you scroll.
+   Loaded only on index.html. With reduced motion on, it falls back to a plain stacked layout. */
 
-.story { position: relative; background: var(--bg); }
+.story { position: relative; background: var(--bg); height: 340vh; }
+
+.story-stage {
+  position: sticky; top: 0; height: 100vh; overflow: hidden;
+}
 
 .story-progress {
-  position: sticky; top: 0; z-index: 5; height: 3px;
-  background: var(--line); overflow: hidden;
+  position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+  height: 3px; background: var(--line); overflow: hidden;
 }
 .story-progress span {
   display: block; height: 100%; width: 0%;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  transition: width .2s linear;
 }
 
-/* Each beat is a full-screen photo with the text over it. */
+/* Each beat sits on top of the last. JS sets --wipe (0 to 1) as it enters. */
 .story-beat {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  align-items: flex-end;
-  overflow: hidden;
-  isolation: isolate;
+  position: absolute; inset: 0;
+  display: flex; align-items: flex-end;
+  overflow: hidden; isolation: isolate;
 }
+.js .story-beat { visibility: hidden; }
+
 .story-beat-bg {
   position: absolute; inset: 0; z-index: -2;
   background: linear-gradient(135deg, var(--bg-3), var(--bg-2));
+  /* Diagonal wipe: the photo is revealed along a slanted edge. */
+  clip-path: polygon(
+    0 0,
+    calc(var(--wipe, 1) * 140%) 0,
+    calc(var(--wipe, 1) * 140% - 30%) 100%,
+    0 100%
+  );
 }
 .story-beat-bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .story-beat-bg img[hidden] { display: none; }
+
+/* Darkens the photo so the text stays readable. */
 .story-beat::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background:
-    linear-gradient(0deg, rgba(10,10,11,.94) 0%, rgba(10,10,11,.55) 45%, rgba(10,10,11,.15) 100%);
+  background: linear-gradient(0deg, rgba(10,10,11,.94) 0%, rgba(10,10,11,.55) 45%, rgba(10,10,11,.15) 100%);
 }
 
 .story-beat-copy {
   width: min(var(--maxw), 100% - var(--gutter) * 2);
   margin-inline: auto;
   padding: 96px 0 72px;
+  opacity: var(--copy, 1);
+  transform: translateY(calc((1 - var(--copy, 1)) * 28px));
 }
 
 .story-caption {
@@ -45,23 +58,23 @@
   color: var(--accent-2); margin-bottom: 18px;
 }
 
-/* Stacked uppercase headline, like the reference site */
+/* Stacked uppercase headline. Each word lights up as the beat arrives. */
 .story-beat-copy h2 {
   font-size: clamp(2.6rem, 8vw, 6.4rem);
-  font-weight: 700;
-  line-height: .95;
-  text-transform: uppercase;
-  color: var(--ink);
+  font-weight: 700; line-height: .95; text-transform: uppercase;
   margin-bottom: .4em;
 }
+.story-word {
+  color: rgba(242, 242, 243, .18);
+  transition: color .35s var(--ease);
+}
+.story-word.is-lit { color: var(--ink); }
 
 .story-pull {
   font: 500 clamp(1.1rem, 2.2vw, 1.5rem)/1.35 var(--display);
-  color: var(--ink);
-  max-width: 34ch;
+  color: var(--ink); max-width: 34ch;
   border-left: 3px solid var(--accent);
-  padding-left: 18px;
-  margin: 0 0 28px;
+  padding-left: 18px; margin: 0 0 28px;
 }
 
 /* Interactive pieces */
@@ -83,8 +96,7 @@
 .story-tool {
   text-align: left; cursor: pointer; border-radius: var(--radius);
   border: 1px solid var(--line); background: rgba(10,10,11,.6); backdrop-filter: blur(8px);
-  padding: 16px; color: var(--ink);
-  font: 700 1rem/1.2 var(--display);
+  padding: 16px; color: var(--ink); font: 700 1rem/1.2 var(--display);
 }
 .story-tool small { display: block; margin-top: 8px; font: 400 .9rem/1.45 var(--body); color: var(--muted); }
 .story-tool[aria-expanded="false"] small { display: none; }
@@ -99,9 +111,9 @@
 @media (min-width: 900px) {
   .story-end { grid-template-columns: 1fr 1fr; }
   .story-dots {
-    position: fixed; right: 22px; top: 50%;
+    position: absolute; right: 22px; top: 50%; z-index: 10;
     display: flex; flex-direction: column; gap: 10px;
-    transform: translateY(-50%); z-index: 4;
+    transform: translateY(-50%);
   }
   .story-dots button {
     width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
@@ -110,7 +122,14 @@
   .story-dots button[aria-current="true"] { background: var(--accent); }
 }
 
+/* Reduced motion: no pinning, no wipes. Beats stack in normal flow. */
 @media (prefers-reduced-motion: reduce) {
-  .story-progress span { transition: none; }
+  .story { height: auto; }
+  .story-stage { position: relative; height: auto; }
+  .story-progress, .story-dots { display: none; }
+  .story-beat { position: relative; min-height: 90vh; visibility: visible !important; }
+  .story-beat-bg { clip-path: none; }
+  .story-beat-copy { opacity: 1; transform: none; }
+  .story-word { color: var(--ink); }
   .story-tool, .story-toggle button, .story-choice button { transition: none; }
 }
