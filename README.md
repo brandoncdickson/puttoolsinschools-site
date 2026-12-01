@@ -21,7 +21,7 @@ The home page also loads four files of its own: `story.css` and `story.js` run t
 
 ## Updating styles or scripts
 
-Every page loads `styles.css?v=7`, `main.js?v=7`, and `effects.js?v=7`, and the home and events pages also load `events.js?v=7`. When you change any of those files, raise the number in every page (for example to `?v=8`). Otherwise browsers can mix new HTML with a cached old stylesheet and the layout breaks.
+Every page loads `styles.css?v=8`, `main.js?v=8`, and `effects.js?v=8`, and the home and events pages also load `events.js?v=8`. When you change any of those files, raise the number in every page (for example to `?v=9`). Otherwise browsers can mix new HTML with a cached old stylesheet and the layout breaks.
 
 ## Logo and colors
 

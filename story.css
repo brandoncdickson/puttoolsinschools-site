@@ -41,7 +41,7 @@
 /* Darkens the photo so the text stays readable. */
 .story-beat::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(0deg, rgba(10,10,11,.94) 0%, rgba(10,10,11,.55) 45%, rgba(10,10,11,.15) 100%);
+  background: linear-gradient(0deg, rgba(28,31,36,.92) 0%, rgba(28,31,36,.55) 45%, rgba(28,31,36,.15) 100%);
 }
 
 .story-beat-copy {
@@ -95,7 +95,7 @@
 .story-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 18px; max-width: 760px; }
 .story-tool {
   text-align: left; cursor: pointer; border-radius: var(--radius);
-  border: 1px solid var(--line); background: rgba(10,10,11,.6); backdrop-filter: blur(8px);
+  border: 1px solid var(--line); background: rgba(28,31,36,.6); backdrop-filter: blur(8px);
   padding: 16px; color: var(--ink); font: 700 1rem/1.2 var(--display);
 }
 .story-tool small { display: block; margin-top: 8px; font: 400 .9rem/1.45 var(--body); color: var(--muted); }
@@ -103,7 +103,7 @@
 .story-tool:hover { border-color: var(--accent); }
 
 .story-end { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 8px; max-width: 900px; }
-.story-end .panel { text-align: left; background: rgba(10,10,11,.7); backdrop-filter: blur(10px); }
+.story-end .panel { text-align: left; background: rgba(28,31,36,.7); backdrop-filter: blur(10px); }
 
 /* Side dots */
 .story-dots { display: none; }
