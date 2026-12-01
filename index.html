@@ -93,90 +93,73 @@
       </div>
     </div>
 
-    <section class="section story" data-story aria-label="Our story">
+    <section class="story" data-story aria-label="Our story">
       <div class="story-progress" aria-hidden="true"><span></span></div>
-      <div class="wrap">
-        <div class="story-intro reveal">
-          <p class="eyebrow" style="justify-content:center">Our story</p>
-          <h2 data-letters>Scroll to see what happens when a tool lands in a student's hands.</h2>
+      <div class="story-dots" aria-label="Story steps"></div>
+
+      <article class="story-beat">
+        <div class="story-beat-bg"><img src="images/story-1.jpg" alt="Students watching and trying an equipment simulator at a school event" onerror="this.hidden=true" width="1200" height="900"></div>
+        <div class="story-beat-copy">
+          <span class="story-caption">01 &middot; The gap</span>
+          <h2>Many students<br>never see<br>the trades</h2>
+          <p class="story-pull">Put tools in the hands of every student.</p>
+          <div class="story-toggle" role="group" aria-label="Compare before and after">
+            <button type="button" data-before-after data-state="before" aria-pressed="true">Before</button>
+            <button type="button" data-before-after data-state="after" aria-pressed="false">After</button>
+          </div>
+          <p class="story-reply" data-before-after-reply aria-live="polite">Most of these 8th graders had never seen a trade up close before that day.</p>
         </div>
+      </article>
 
-        <div class="story-dots" aria-label="Story steps"></div>
-
-        <div class="story-beats">
-          <article class="story-beat">
-            <div class="story-media" data-placeholder="Photo: students at a Career Day">
-              <img src="images/story-1.jpg" alt="Students watching and trying an equipment simulator at a school event" onerror="this.hidden=true" width="1200" height="900">
-            </div>
-            <div class="story-copy">
-              <span class="num-hint">1 &middot; The gap</span>
-              <h3>Many students never see the trades up close.</h3>
-              <p>Before a Career Day, many students have no idea what construction, manufacturing or automotive work looks like day to day.</p>
-              <div class="story-toggle" role="group" aria-label="Compare before and after">
-                <button type="button" data-before-after data-state="before" aria-pressed="true">Before</button>
-                <button type="button" data-before-after data-state="after" aria-pressed="false">After</button>
-              </div>
-              <p class="story-reply" data-before-after-reply aria-live="polite">Most of these 8th graders had never seen a trade up close before that day.</p>
-            </div>
-          </article>
-
-          <article class="story-beat">
-            <div class="story-media" data-placeholder="Photo: an industry pro with students">
-              <img src="images/story-2.jpg" alt="Students in hi-vis shirts at a masonry training site" onerror="this.hidden=true" width="1200" height="900">
-            </div>
-            <div class="story-copy">
-              <span class="num-hint">2 &middot; The people</span>
-              <h3>Industry comes into the school.</h3>
-              <p>One public Trades Career Day brought together 16 companies. The people teaching are the ones who do the work every day.</p>
-              <div class="story-choice" role="group" aria-label="Pick a trade" data-trade-choice>
-                <button type="button" data-trade="construction" aria-pressed="true">Construction</button>
-                <button type="button" data-trade="manufacturing" aria-pressed="false">Manufacturing</button>
-                <button type="button" data-trade="automotive" aria-pressed="false">Automotive</button>
-              </div>
-              <p class="story-reply" data-trade-reply aria-live="polite">Carpentry, electrical, plumbing and HVAC. Students meet the people who build Charlotte.</p>
-            </div>
-          </article>
-
-          <article class="story-beat">
-            <div class="story-media" data-placeholder="Photo: students using real tools">
-              <img src="images/story-3.jpg" alt="Students with a level beside a block wall they built" onerror="this.hidden=true" width="900" height="1200">
-            </div>
-            <div class="story-copy">
-              <span class="num-hint">3 &middot; The hands-on part</span>
-              <h3>Real tools, real hands.</h3>
-              <p>Students try the tools themselves. Tap a tool to see what it is for.</p>
-              <div class="story-tools">
-                <button class="story-tool" type="button" aria-expanded="false">Tape measure<small>Measuring is the first skill in almost every trade.</small></button>
-                <button class="story-tool" type="button" aria-expanded="false">Wire stripper<small>Electrical work starts with clean, safe connections.</small></button>
-                <button class="story-tool" type="button" aria-expanded="false">Welding helmet<small>Manufacturing jobs often begin with a welding torch and a steady hand.</small></button>
-              </div>
-            </div>
-          </article>
-
-          <article class="story-beat">
-            <div class="story-media" data-placeholder="Photo: a Career Day crowd">
-              <img src="images/story-4.jpg" alt="Students in hard hats in front of a house under construction" onerror="this.hidden=true" width="1200" height="900">
-            </div>
-            <div class="story-copy">
-              <span class="num-hint">4 &middot; Your part</span>
-              <h3>Help the next group find a trade they love.</h3>
-              <p>You can give to put tools in more classrooms, or sign up to bring your trade into a school.</p>
-              <div class="story-end">
-                <div class="panel">
-                  <h4>Give</h4>
-                  <p>Gifts fund the events and tools that reach more students.</p>
-                  <div class="btn-row"><a class="btn btn-primary" href="https://www.puttoolsinschools.org/donate">Donate <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
-                </div>
-                <div class="panel">
-                  <h4>Sign up</h4>
-                  <p>Volunteer, sponsor, or bring your trade to a school.</p>
-                  <div class="btn-row"><a class="btn btn-ghost" href="get-involved.html#volunteer">Volunteer</a><a class="btn btn-ghost" href="get-involved.html#industry">Industry sign-up</a></div>
-                </div>
-              </div>
-            </div>
-          </article>
+      <article class="story-beat">
+        <div class="story-beat-bg"><img src="images/story-2.jpg" alt="Students in hi-vis shirts at a masonry training site" onerror="this.hidden=true" width="1200" height="900"></div>
+        <div class="story-beat-copy">
+          <span class="story-caption">02 &middot; The people</span>
+          <h2>Industry<br>comes to<br>the school</h2>
+          <p class="story-pull">400+ 8th graders at a single Career Day at Bailey Middle School.</p>
+          <div class="story-choice" role="group" aria-label="Pick a trade" data-trade-choice>
+            <button type="button" data-trade="construction" aria-pressed="true">Construction</button>
+            <button type="button" data-trade="manufacturing" aria-pressed="false">Manufacturing</button>
+            <button type="button" data-trade="automotive" aria-pressed="false">Automotive</button>
+          </div>
+          <p class="story-reply" data-trade-reply aria-live="polite">Carpentry, electrical, plumbing and HVAC. Students meet the people who build Charlotte.</p>
         </div>
-      </div>
+      </article>
+
+      <article class="story-beat">
+        <div class="story-beat-bg"><img src="images/story-3.jpg" alt="Students with a level beside a block wall they built" onerror="this.hidden=true" width="900" height="1200"></div>
+        <div class="story-beat-copy">
+          <span class="story-caption">03 &middot; Hands-on</span>
+          <h2>Real tools.<br>Real hands.</h2>
+          <p class="story-pull">Taught by industry pros.</p>
+          <div class="story-tools">
+            <button class="story-tool" type="button" aria-expanded="false">Tape measure<small>Measuring is the first skill in almost every trade.</small></button>
+            <button class="story-tool" type="button" aria-expanded="false">Wire stripper<small>Electrical work starts with clean, safe connections.</small></button>
+            <button class="story-tool" type="button" aria-expanded="false">Welding helmet<small>Manufacturing jobs often begin with a welding torch and a steady hand.</small></button>
+          </div>
+        </div>
+      </article>
+
+      <article class="story-beat">
+        <div class="story-beat-bg"><img src="images/story-4.jpg" alt="Students in hard hats in front of a house under construction" onerror="this.hidden=true" width="1200" height="900"></div>
+        <div class="story-beat-copy">
+          <span class="story-caption">04 &middot; Your part</span>
+          <h2>Help the next<br>group find<br>a trade</h2>
+          <p class="story-pull">Give once, weekly, monthly, or yearly.</p>
+          <div class="story-end">
+            <div class="panel">
+              <h4>Give</h4>
+              <p>Gifts fund the events and tools that reach more students.</p>
+              <div class="btn-row"><a class="btn btn-primary" href="https://www.puttoolsinschools.org/donate">Donate <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+            </div>
+            <div class="panel">
+              <h4>Sign up</h4>
+              <p>Volunteer, sponsor, or bring your trade to a school.</p>
+              <div class="btn-row"><a class="btn btn-ghost" href="get-involved.html#volunteer">Volunteer</a><a class="btn btn-ghost" href="get-involved.html#industry">Industry sign-up</a></div>
+            </div>
+          </div>
+        </div>
+      </article>
     </section>
 
     <section class="section" style="padding-bottom:0">
