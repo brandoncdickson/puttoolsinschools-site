@@ -17,6 +17,8 @@ Content comes from the organization's current site (About, Events, Support, Spon
 
 Shared styles are in `styles.css`. Behaviour (menu, reveals, counters, form checks) is in `main.js`. Decorative effects (hero sparks, cursor ring, magnetic buttons, letter reveals, trade switcher) are in `effects.js`, which does nothing when a visitor has reduced motion turned on. Colours and fonts are CSS variables at the top of `styles.css`.
 
+The home page also loads four files of its own: `story.css` and `story.js` run the pinned photo story near the top, and `tour.css` and `tour.js` lay the sections below it (mission, trades, radio, news, giving) side by side. On screens at least 900px wide the tour pins and scrolling moves it sideways; on phones, and when a visitor has reduced motion turned on, it is a swipeable row. The story photos are in `images/`.
+
 ## Updating styles or scripts
 
 Every page loads `styles.css?v=7`, `main.js?v=7`, and `effects.js?v=7`, and the home and events pages also load `events.js?v=7`. When you change any of those files, raise the number in every page (for example to `?v=8`). Otherwise browsers can mix new HTML with a cached old stylesheet and the layout breaks.
