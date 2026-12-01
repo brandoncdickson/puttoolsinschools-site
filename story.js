@@ -5,6 +5,9 @@
   var story = document.querySelector("[data-story]");
   if (!story) return;
 
+  // Share of each step's scroll that is a pause before the next photo wipes in.
+  var HOLD = 0.35;
+
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var beats = Array.prototype.slice.call(story.querySelectorAll(".story-beat"));
   var bar = story.querySelector(".story-progress span");
@@ -52,7 +55,7 @@
 
     beats.forEach(function (beat, i) {
       // Beat 0 is always in place. Later beats wipe in over the previous one.
-      var t = i === 0 ? 1 : Math.min(Math.max(x - (i - 1), 0), 1);
+      var t = i === 0 ? 1 : Math.min(Math.max((x - (i - 1) - HOLD) / (1 - HOLD), 0), 1);
       beat.style.setProperty("--wipe", t.toFixed(3));
       beat.style.zIndex = String(i + 1);
       beat.style.visibility = t > 0 ? "visible" : "hidden";
