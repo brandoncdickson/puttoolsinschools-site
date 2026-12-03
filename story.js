@@ -103,7 +103,7 @@
   var reply = story.querySelector("[data-before-after-reply]");
   if (toggle && reply) {
     var texts = {
-      before: "Most of these 8th graders had never seen a trade up close before that day.",
+      before: "Most students have never thought about having a trade job. You can’t be what they don’t see.",
       after: "After one day, they had tried the tools and met the people who do this work."
     };
     toggle.addEventListener("click", function (e) {
