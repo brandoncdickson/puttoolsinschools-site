@@ -103,7 +103,7 @@
   var reply = story.querySelector("[data-before-after-reply]");
   if (toggle && reply) {
     var texts = {
-      before: "Most of these 8th graders had never seen a trade up close before that day.",
+      before: "Most students have never thought about having a trade job. You can’t be what they don’t see.",
       after: "After one day, they had tried the tools and met the people who do this work."
     };
     toggle.addEventListener("click", function (e) {
@@ -121,9 +121,9 @@
   var tradeReply = story.querySelector("[data-trade-reply]");
   if (choice && tradeReply) {
     var trades = {
-      construction: "Carpentry, electrical, plumbing and HVAC. Students meet the people who build Charlotte.",
-      manufacturing: "Welding and production work. Careers start with knowing how to use the tools.",
-      automotive: "Apprenticeships in auto repair, with steady hours and benefits."
+      construction: "Carpentry, electrical, plumbing, HVAC and masonry. Students try the tools with the pros who build Charlotte.",
+      manufacturing: "Welding, production and robotics. Students see how things get made, then try the tools themselves.",
+      automotive: "Auto repair and apprenticeships. Students learn how to start a career with steady hours and benefits."
     };
     choice.addEventListener("click", function (e) {
       var btn = e.target.closest("button[data-trade]");
