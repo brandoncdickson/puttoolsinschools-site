@@ -140,6 +140,18 @@
 .involve .tour-duo .panel h2, .involve .tour-duo .cta-band h2 { font-size: clamp(1.6rem, 3vw, 2.4rem) !important; }
 @media (min-width: 900px) { .tour-duo { grid-template-columns: 1fr 1fr; } }
 
+/* Blueprint backdrop continues behind the tour (same layers as body in styles.css) */
+.tour {
+  background-image:
+    url("images/blueprint.svg"),
+    linear-gradient(rgba(159, 180, 198, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159, 180, 198, 0.045) 1px, transparent 1px);
+  background-size: 960px 960px, 32px 32px, 32px 32px;
+  background-position: center top;
+  background-attachment: fixed;
+}
+@media (max-width: 860px) { .tour { background-size: 640px 640px, 24px 24px, 24px 24px; background-attachment: scroll; } }
+
 /* ---------- Program panels (programs.html) ---------- */
 .tour-panel .split { gap: clamp(20px, 3vw, 48px); }
 .tour-panel .side-photo { max-height: 30vh; width: auto; max-width: 100%; justify-self: center; }
