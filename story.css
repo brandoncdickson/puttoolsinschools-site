@@ -13,7 +13,7 @@
 }
 .story-progress span {
   display: block; height: 100%; width: 0%;
-  background: var(--accent);
+  background: var(--accent-2);
 }
 
 /* Each beat sits on top of the last. JS sets --wipe (0 to 1) as it enters. */

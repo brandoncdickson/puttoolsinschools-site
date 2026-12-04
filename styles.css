@@ -511,3 +511,15 @@ body, .muted-bg {
 
 /* Anything the scripts hide stays hidden, whatever its display style. */
 [hidden] { display: none !important; }
+
+/* ---------- Color touches: brand colors used solid, no fades or glows ---------- */
+.hl { color: var(--accent-2); }
+.timeline .yr, .yearline .yr { color: var(--accent-2); }
+.timeline li::before { border-color: var(--accent-2); }
+.error-code { color: var(--accent); }
+.date-tile { background: rgba(var(--accent-rgb), .14); border-color: rgba(var(--accent-rgb), .45); }
+.tier.featured { background: rgba(var(--accent-rgb), .08); }
+.board .member:nth-child(4n+2) .avatar { background: var(--accent); }
+.board .member:nth-child(4n+3) .avatar { background: var(--accent-2); color: #1a1a1d; }
+.board .member:nth-child(4n+4) .avatar { background: var(--accent-4); }
+.cta-band { border-top: 4px solid var(--accent-2); }
