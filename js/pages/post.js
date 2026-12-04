@@ -31,7 +31,7 @@ function render(s) {
     setMeta(p.seoTitle || p.title, p.seoDescription);
     titleEl.textContent = p.title;
     if (crumbEl) crumbEl.textContent = p.title;
-    metaEl.textContent = [p.dateLabel, p.minutesToRead ? p.minutesToRead + " min read" : "", p.authorName ? "By " + p.authorName : ""].filter(Boolean).join(" · ");
+    metaEl.textContent = [p.dateLabel, p.minutesToRead ? p.minutesToRead + " min read" : ""].filter(Boolean).join(" · ");
     if (p.coverUrl && coverEl) {
       coverEl.innerHTML = '<img src="' + esc(p.coverUrl) + '" alt="' + esc(p.coverAlt || "") + '">';
       coverEl.hidden = false;

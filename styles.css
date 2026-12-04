@@ -655,3 +655,6 @@ body, .muted-bg {
 @media (max-width: 860px) {
   body, .muted-bg { background-size: 640px 640px, 24px 24px, 24px 24px; background-attachment: scroll; }
 }
+
+/* Anything the scripts hide stays hidden, whatever its display style. */
+[hidden] { display: none !important; }
