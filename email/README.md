@@ -1,0 +1,29 @@
+# Put Tools In Schools email templates
+
+Branded, email-safe templates based on the Dec 1, 2026 "Help us keep tools in students' hands" email.
+Same look: dark header with the logo, orange rule, orange button, gray footer.
+
+| File | Use it for |
+| --- | --- |
+| `template.html` | Blank master. Start here for anything new. |
+| `appeal.html` | Donation asks (Giving Tuesday, year-end, spring drive). |
+| `update.html` | Newsletters and updates: photo, two stories, "Coming up" events box. |
+| `thank-you.html` | Thank-yous to donors, sponsors or volunteers, with an optional gift-details box. |
+
+Every version has a **Donate** button in the footer that goes to the site's donate page.
+
+## How to use one
+
+1. Copy the file and change only the text in `[[DOUBLE BRACKETS]]`.
+2. Delete any block marked OPTIONAL that you don't need (from its `<tr>` to its `</tr>`).
+3. Put the subject line in your mailing tool, and fill in the PREHEADER line near the top.
+4. Paste the whole file into your mailing tool's custom HTML option, the same way the Dec 1 email was sent.
+5. Send a test to yourself and open it on your phone before it goes to the list.
+
+## Rules that keep it looking right
+
+- Use full `https://` addresses for every link and image.
+- Photos: 600px wide for the wide photo, 400px wide for story photos.
+- Brand colors: dark `#1c1f24`, orange `#d9531e`, gold `#f3a43b`. Font: Arial.
+- The mailing tool adds the unsubscribe line itself, below the footer.
+- The logo loads from `https://www.puttoolsinschools.org/images/ptis-logo.png`, so keep that file on the site.
