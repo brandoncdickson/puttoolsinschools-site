@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="pages.css">
   <script src="main.js?v=9" defer></script>
   <script src="effects.js?v=9" defer></script>
+  <script type="module" src="/js/pages/forms.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -96,26 +97,8 @@
         </div>
         <div class="panel reveal" style="--d:150ms" id="newsletter">
           <h3>Subscribe to our newsletter</h3>
-          <form class="form" data-form data-endpoint="" aria-label="Newsletter" novalidate>
-            <!-- To receive submissions, paste a form endpoint here (for example a Formspree URL). Leave empty until connected. -->
-              <div class="field">
-                <label for="support-email">Email</label>
-                <input id="support-email" name="support-email" type="email" autocomplete="email" required>
-                <span class="err">Please enter a valid email address.</span>
-              </div>
-            <label class="check">
-              <input id="support-subscribe" name="subscribe" type="checkbox" required>
-              <span>Yes, subscribe me to your newsletter. <span class="err">Please tick to continue.</span></span>
-            </label>
-            <div class="hp" aria-hidden="true">
-              <label for="new-website">Leave this field empty</label>
-              <input id="new-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <div>
-              <button class="btn btn-primary" type="submit">Submit <span class="arrow" aria-hidden="true">&rarr;</span></button>
-            </div>
-            <div class="form-status" role="status" aria-live="polite"></div>
-            <p class="form-alt">Until this form is connected, you can also use <a href="https://www.puttoolsinschools.org/support">our current form</a>.</p>
+          <form class="form" data-wix-form="f742fcaa-96ab-46d1-a7ed-f606107488f4" aria-label="Newsletter" data-submit-label="Submit" novalidate>
+            <p class="small-note">Loading the form…</p>
           </form>
         </div>
       </div>
@@ -132,57 +115,8 @@
         </div>
         <div class="panel reveal" style="--d:150ms" id="host">
           <h3>Host a &ldquo;Trades Career Day&rdquo;</h3>
-          <form class="form" data-form data-endpoint="" aria-label="Host a Trades Career Day" novalidate>
-            <!-- To receive submissions, paste a form endpoint here (for example a Formspree URL). Leave empty until connected. -->
-            <div class="form-row">
-              <div class="field">
-                <label for="ind-first">First name</label>
-                <input id="ind-first" name="ind-first" type="text" autocomplete="given-name">
-              </div>
-              <div class="field">
-                <label for="ind-last">Last name</label>
-                <input id="ind-last" name="ind-last" type="text" autocomplete="family-name">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="ind-org">Organization</label>
-                <input id="ind-org" name="ind-org" type="text" autocomplete="organization">
-              </div>
-              <div class="field">
-                <label for="ind-email">Email</label>
-                <input id="ind-email" name="ind-email" type="email" autocomplete="email" required>
-                <span class="err">Please enter a valid email address.</span>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="ind-position">Position</label>
-                <input id="ind-position" name="ind-position" type="text" autocomplete="organization-title">
-              </div>
-              <div class="field">
-                <label for="ind-phone">Phone</label>
-                <input id="ind-phone" name="ind-phone" type="tel" autocomplete="tel">
-              </div>
-            </div>
-              <div class="field">
-                <label for="ind-address">Address</label>
-                <input id="ind-address" name="ind-address" type="text" autocomplete="street-address">
-              </div>
-              <div class="field">
-                <label for="ind-dates">Suggested Program Date(s)</label>
-                <input id="ind-dates" name="ind-dates" type="text">
-                <p class="field-note">Please visit our <a href="events.html">calendar</a> for a complete list of upcoming events, and place your desired dates in the above field.</p>
-              </div>
-            <div class="hp" aria-hidden="true">
-              <label for="hos-website">Leave this field empty</label>
-              <input id="hos-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <div>
-              <button class="btn btn-primary" type="submit">Please send information <span class="arrow" aria-hidden="true">&rarr;</span></button>
-            </div>
-            <div class="form-status" role="status" aria-live="polite"></div>
-            <p class="form-alt">Until this form is connected, you can also use <a href="https://www.puttoolsinschools.org/support">our current form</a>.</p>
+          <form class="form" data-wix-form="2aad17cb-0768-4377-a184-0e9883de65e3" aria-label="Host a Trades Career Day" data-submit-label="Please send information" novalidate>
+            <p class="small-note">Loading the form…</p>
           </form>
         </div>
       </div>
@@ -198,58 +132,8 @@
         </div>
         <div class="panel reveal" style="--d:150ms">
           <h3>Become a sponsor</h3>
-          <form class="form" data-form data-endpoint="" aria-label="Sponsorship" novalidate>
-            <!-- To receive submissions, paste a form endpoint here (for example a Formspree URL). Leave empty until connected. -->
-            <div class="form-row">
-              <div class="field">
-                <label for="sp-first">First name</label>
-                <input id="sp-first" name="sp-first" type="text" autocomplete="given-name">
-              </div>
-              <div class="field">
-                <label for="sp-last">Last name</label>
-                <input id="sp-last" name="sp-last" type="text" autocomplete="family-name">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="sp-company">Company name</label>
-                <input id="sp-company" name="sp-company" type="text" autocomplete="organization">
-              </div>
-              <div class="field">
-                <label for="sp-position">Position</label>
-                <input id="sp-position" name="sp-position" type="text" autocomplete="organization-title">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="sp-email">Email</label>
-                <input id="sp-email" name="sp-email" type="email" autocomplete="email" required>
-                <span class="err">Please enter a valid email address.</span>
-              </div>
-              <div class="field">
-                <label for="sp-phone">Phone</label>
-                <input id="sp-phone" name="sp-phone" type="tel" autocomplete="tel">
-              </div>
-            </div>
-              <div class="field">
-                <label for="sp-address">Address</label>
-                <input id="sp-address" name="sp-address" type="text" autocomplete="street-address">
-              </div>
-            <fieldset class="checks">
-              <legend>I'm interested in sponsoring...</legend>
-              <label class="check"><input name="sponsoring" type="checkbox" value="A Live Event"><span>A Live Event</span></label>
-              <label class="check"><input name="sponsoring" type="checkbox" value="Marketing Efforts"><span>Marketing Efforts</span></label>
-              <label class="check"><input name="sponsoring" type="checkbox" value="This Website"><span>This Website</span></label>
-            </fieldset>
-            <div class="hp" aria-hidden="true">
-              <label for="spo-website">Leave this field empty</label>
-              <input id="spo-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <div>
-              <button class="btn btn-primary" type="submit">Please send information <span class="arrow" aria-hidden="true">&rarr;</span></button>
-            </div>
-            <div class="form-status" role="status" aria-live="polite"></div>
-            <p class="form-alt">Until this form is connected, you can also use <a href="https://www.puttoolsinschools.org/support">our current form</a>.</p>
+          <form class="form" data-wix-form="1edd2ae2-96bf-49c0-90ea-3849eaa6b1cd" aria-label="Sponsorship" data-submit-label="Please send information" novalidate>
+            <p class="small-note">Loading the form…</p>
           </form>
         </div>
       </div>
@@ -264,43 +148,8 @@
         </div>
         <div class="panel reveal" style="--d:150ms">
           <h3>Volunteer with us</h3>
-          <form class="form" data-form data-endpoint="" aria-label="Volunteer" novalidate>
-            <!-- To receive submissions, paste a form endpoint here (for example a Formspree URL). Leave empty until connected. -->
-            <div class="form-row">
-              <div class="field">
-                <label for="vol-first">First name</label>
-                <input id="vol-first" name="vol-first" type="text" autocomplete="given-name">
-              </div>
-              <div class="field">
-                <label for="vol-last">Last name</label>
-                <input id="vol-last" name="vol-last" type="text" autocomplete="family-name">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="vol-email">Email</label>
-                <input id="vol-email" name="vol-email" type="email" autocomplete="email" required>
-                <span class="err">Please enter a valid email address.</span>
-              </div>
-              <div class="field">
-                <label for="vol-phone">Phone</label>
-                <input id="vol-phone" name="vol-phone" type="tel" autocomplete="tel">
-              </div>
-            </div>
-              <div class="field">
-                <label for="vol-message">Message</label>
-                <textarea id="vol-message" name="vol-message" required></textarea>
-                <span class="err">Please tell us a little more.</span>
-              </div>
-            <div class="hp" aria-hidden="true">
-              <label for="vol-website">Leave this field empty</label>
-              <input id="vol-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <div>
-              <button class="btn btn-primary" type="submit">Submit <span class="arrow" aria-hidden="true">&rarr;</span></button>
-            </div>
-            <div class="form-status" role="status" aria-live="polite"></div>
-            <p class="form-alt">Until this form is connected, you can also use <a href="https://www.puttoolsinschools.org/support">our current form</a>.</p>
+          <form class="form" data-wix-form="460f7fa8-79b9-470f-b8e8-fe6996d329c4" aria-label="Volunteer" data-submit-label="Submit" novalidate>
+            <p class="small-note">Loading the form…</p>
           </form>
         </div>
       </div>

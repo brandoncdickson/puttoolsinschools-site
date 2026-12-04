@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="pages.css">
   <script src="main.js?v=9" defer></script>
   <script src="effects.js?v=9" defer></script>
+  <script type="module" src="/js/pages/forms.js"></script>
+  <script type="module" src="/js/pages/donate.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -62,20 +64,17 @@
           <p class="eyebrow">Give</p>
           <h2 data-letters>Our events and outreach efforts take considerable resources.</h2>
           <p class="lead">Please make a direct donation to help us fulfill our mission.</p>
-          <p>Give one time, weekly, monthly, or yearly, in any amount: $5, $10, $25, $50, $100, or another amount. Weekly, monthly, and yearly donors sign in once so you can manage or cancel your gift anytime.</p>
+          <p>Give one time, weekly, monthly, or yearly, in the amount that works for you.</p>
           <p class="small-note">Gifts to a 501(c)(3) may be tax-deductible, so check with your tax advisor.</p>
         </div>
         <div class="panel reveal" style="--d:150ms">
-          <h3>Two ways to give</h3>
+          <h3>Give by card</h3>
+          <p>Give once, weekly, monthly, or yearly.</p>
+          <div data-donate><p class="small-note">Loading the donation form…</p></div>
           <div class="give-option">
-            <h4>PayPal</h4>
+            <h4>Prefer PayPal?</h4>
             <p>Give through PayPal with your PayPal account or a card.</p>
-            <a class="btn btn-primary" href="https://www.paypal.com/donate?hosted_button_id=HALTMD7YW2FN8">Donate with PayPal <span class="arrow" aria-hidden="true">&rarr;</span></a>
-          </div>
-          <div class="give-option">
-            <h4>Card, one time or recurring</h4>
-            <p>Use our donation form to give once, weekly, monthly, or yearly.</p>
-            <a class="btn btn-ghost" href="https://www.puttoolsinschools.org/donate">Open the donation form <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-ghost" href="https://www.paypal.com/donate?hosted_button_id=HALTMD7YW2FN8">Donate with PayPal <span class="arrow" aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
       </div>
@@ -96,26 +95,8 @@
         </div>
         <div class="panel reveal" style="--d:150ms" id="newsletter">
           <h3>Subscribe to our newsletter</h3>
-          <form class="form" data-form data-endpoint="" aria-label="Newsletter" novalidate>
-            <!-- To receive submissions, paste a form endpoint here (for example a Formspree URL). Leave empty until connected. -->
-              <div class="field">
-                <label for="donate-email">Email</label>
-                <input id="donate-email" name="donate-email" type="email" autocomplete="email" required>
-                <span class="err">Please enter a valid email address.</span>
-              </div>
-            <label class="check">
-              <input id="donate-subscribe" name="subscribe" type="checkbox" required>
-              <span>Yes, subscribe me to your newsletter. <span class="err">Please tick to continue.</span></span>
-            </label>
-            <div class="hp" aria-hidden="true">
-              <label for="new-website">Leave this field empty</label>
-              <input id="new-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <div>
-              <button class="btn btn-primary" type="submit">Submit <span class="arrow" aria-hidden="true">&rarr;</span></button>
-            </div>
-            <div class="form-status" role="status" aria-live="polite"></div>
-            <p class="form-alt">Until this form is connected, you can also use <a href="https://www.puttoolsinschools.org/donate">our current form</a>.</p>
+          <form class="form" data-wix-form="f742fcaa-96ab-46d1-a7ed-f606107488f4" aria-label="Newsletter" data-submit-label="Submit" novalidate>
+            <p class="small-note">Loading the form…</p>
           </form>
         </div>
       </div>

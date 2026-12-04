@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="kit.css">
   <script src="main.js?v=9" defer></script>
   <script src="effects.js?v=9" defer></script>
+  <script type="module" src="/js/pages/forms.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -58,60 +59,8 @@
     <section class="section" style="padding-top:20px">
       <div class="wrap split" style="align-items:start">
         <div class="panel reveal">
-          <form class="form" data-form data-endpoint="" novalidate>
-            <!-- To receive submissions, paste a form endpoint here (for example a Formspree URL). Leave empty until connected. -->
-            <div class="form-row">
-              <div class="field">
-                <label for="name">Full name</label>
-                <input id="name" name="name" type="text" autocomplete="name" required>
-                <span class="err">Please enter your name.</span>
-              </div>
-              <div class="field">
-                <label for="email">Email</label>
-                <input id="email" name="email" type="email" autocomplete="email" required>
-                <span class="err">Please enter a valid email address.</span>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="field">
-                <label for="school">School or organization <span class="hint">(optional)</span></label>
-                <input id="school" name="school" type="text" autocomplete="organization">
-              </div>
-              <div class="field">
-                <label for="topic">I am a</label>
-                <select id="topic" name="topic" required>
-                  <option value="school">School staff asking about a Career Day</option>
-                  <option value="volunteer">Volunteer</option>
-                  <option value="donor">Donor</option>
-                  <option value="partner">Sponsor or business partner</option>
-                  <option value="podcast">Looking to rent the podcast studio</option>
-                  <option value="other">Something else</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="message">How can we help?</label>
-              <textarea id="message" name="message" placeholder="Your school, grade levels, dates you have in mind, or how you'd like to help." required></textarea>
-              <span class="err">Please tell us a little more.</span>
-            </div>
-
-            <label class="check">
-              <input id="consent" name="consent" type="checkbox" required>
-              <span>I agree that Put Tools In Schools may contact me about this message. <span class="err">Please tick to continue.</span></span>
-            </label>
-
-            <!-- Honeypot: people never see or fill this field -->
-            <div class="hp" aria-hidden="true">
-              <label for="website">Leave this field empty</label>
-              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-
-            <div>
-              <button class="btn btn-primary" type="submit">Send message <span class="arrow" aria-hidden="true">&rarr;</span></button>
-            </div>
-            <div class="form-status" role="status" aria-live="polite"></div>
+          <form class="form" data-wix-form="9d8b6b61-4b83-4b66-b073-26a1e8b60b0a" data-submit-label="Send message" novalidate>
+            <p class="small-note">Loading the form…</p>
           </form>
         </div>
 

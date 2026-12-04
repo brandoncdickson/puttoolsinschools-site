@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="pages.css">
   <script src="main.js?v=9" defer></script>
   <script src="effects.js?v=9" defer></script>
+  <script type="module" src="/js/pages/forms.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -61,7 +62,7 @@
         <div class="reveal">
           <p>This page offers companies and organizations that will train and educate through an &ldquo;Apprenticeship&rdquo; program or another in-house training program. Please help PTIS by listing your company's opportunities with the form below, or in the <a href="contact.html">Contact</a> area.</p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="https://www.puttoolsinschools.org/_files/ugd/133520_6ee1a0de17f944bb9af2fd3b02cfe6c0.pdf">Download resources PDF <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-primary" href="files/training-programs.pdf">Download resources PDF <span class="arrow" aria-hidden="true">&rarr;</span></a>
             <a class="btn btn-ghost" href="#add">Add a resource to our list</a>
           </div>
         </div>
@@ -69,7 +70,7 @@
           <h3>What does &ldquo;apprenticeship&rdquo; mean?</h3>
           <p>An apprenticeship is a paid job where the employee learns and gains valuable experiences that may lead to a future job. There are countless career pathways in construction, manufacturing, and service companies that require no degree or formal training. However, all require certain qualifications.</p>
           <p>PTIS has compiled a list of training programs from various companies and organizations for your consideration. Please click the button below to download the most up-to-date version.</p>
-          <a class="more" href="https://www.puttoolsinschools.org/_files/ugd/133520_6ee1a0de17f944bb9af2fd3b02cfe6c0.pdf">Download the list (PDF) <span aria-hidden="true">&rarr;</span></a>
+          <a class="more" href="files/training-programs.pdf">Download the list (PDF) <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </section>
@@ -98,47 +99,8 @@
         </div>
         <div class="panel reveal" style="--d:150ms">
           <h3>Please add this resource to your list</h3>
-          <form class="form" data-form data-endpoint="" aria-label="Add a resource" novalidate>
-            <!-- To receive submissions, paste a form endpoint here (for example a Formspree URL). Leave empty until connected. -->
-            <div class="form-row">
-              <div class="field">
-                <label for="res-first">First name</label>
-                <input id="res-first" name="res-first" type="text" autocomplete="given-name">
-              </div>
-              <div class="field">
-                <label for="res-last">Last name</label>
-                <input id="res-last" name="res-last" type="text" autocomplete="family-name">
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="res-email">Email</label>
-                <input id="res-email" name="res-email" type="email" autocomplete="email" required>
-                <span class="err">Please enter a valid email address.</span>
-              </div>
-              <div class="field">
-                <label for="res-phone">Phone</label>
-                <input id="res-phone" name="res-phone" type="tel" autocomplete="tel">
-              </div>
-            </div>
-              <div class="field">
-                <label for="res-company">Company name</label>
-                <input id="res-company" name="res-company" type="text" autocomplete="organization">
-              </div>
-              <div class="field">
-                <label for="res-about">Tell us about your resource</label>
-                <textarea id="res-about" name="res-about" required></textarea>
-                <span class="err">Please tell us about your resource.</span>
-              </div>
-            <div class="hp" aria-hidden="true">
-              <label for="add-website">Leave this field empty</label>
-              <input id="add-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <div>
-              <button class="btn btn-primary" type="submit">Submit <span class="arrow" aria-hidden="true">&rarr;</span></button>
-            </div>
-            <div class="form-status" role="status" aria-live="polite"></div>
-            <p class="form-alt">Until this form is connected, you can also use <a href="https://www.puttoolsinschools.org/resources">our current form</a>.</p>
+          <form class="form" data-wix-form="66b8cec4-f2e3-4da4-8607-2a7fe259b6b7" aria-label="Add a resource" data-submit-label="Submit" novalidate>
+            <p class="small-note">Loading the form…</p>
           </form>
         </div>
       </div>

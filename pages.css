@@ -1,4 +1,4 @@
-/* Pages rebuilt from the old Wix site: blog posts, event pages, Donate, Support,
+/* Blog posts, event pages, Donate, Support, Sponsors and Resources.
    Sponsors and Resources. Loaded after styles.css and kit.css on those pages only. */
 
 /* ---------- Blog posts ---------- */
@@ -81,3 +81,29 @@ fieldset.checks legend { font-weight: 600; font-size: .95rem; color: #dbe2ee; ma
   .post-nav-link.older { grid-column: auto; text-align: left; }
   .post-body { font-size: 1.02rem; }
 }
+
+/* ---------- Live forms, RSVP and card donations ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+.field-label, .field legend { font-weight: 600; font-size: .95rem; color: #dbe2ee; }
+.field legend { margin-bottom: 8px; padding: 0; }
+fieldset.field { border: 0; padding: 0; margin: 0; }
+.choice-group .check { margin-top: 6px; }
+.err-msg { font-size: .85rem; color: #ff8a7a; margin: 0; }
+.field [aria-invalid="true"] { border-color: #ff8a7a; }
+.other-input { margin-top: 8px; width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); color: inherit; font: inherit; }
+.form .btn[disabled] { opacity: .6; cursor: not-allowed; }
+.pick-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.pick {
+  font: 600 .95rem/1 var(--display); padding: 12px 18px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .03); color: inherit;
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+.pick:hover { border-color: var(--accent); color: var(--accent); }
+.pick[aria-pressed="true"] { background: var(--accent); border-color: transparent; color: var(--on-accent); }
+.donate-form { margin-top: 18px; }
+.rsvp-panel { margin-top: 28px; }
+.rsvp-panel:empty { display: none; }
+.rsvp-panel h3 { margin-top: 0; }
+.event-status { margin: 0; font-weight: 600; color: var(--muted); }
+.post-cover img { max-height: 460px; object-fit: cover; }
+.related-title { font-size: 1.4rem; margin: 2.4em 0 1em; }
