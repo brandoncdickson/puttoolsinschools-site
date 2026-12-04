@@ -6,7 +6,6 @@
   var doc = document;
   var root = doc.documentElement;
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
 
   /* ---------- Hero entrance ---------- */
   function ready() { root.classList.add("is-ready"); }
@@ -108,46 +107,6 @@
       counters.forEach(function (el) { cio.observe(el); });
     } else {
       counters.forEach(animateCount);
-    }
-  }
-
-  /* ---------- Card spotlight + tilt (fine pointers only) ---------- */
-  if (finePointer && !reduceMotion) {
-    doc.querySelectorAll(".card").forEach(function (card) {
-      card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
-        var x = e.clientX - r.left;
-        var y = e.clientY - r.top;
-        card.style.setProperty("--mx", x + "px");
-        card.style.setProperty("--my", y + "px");
-        var rx = ((y / r.height) - 0.5) * -5;
-        var ry = ((x / r.width) - 0.5) * 5;
-        card.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
-      });
-      card.addEventListener("pointerleave", function () {
-        card.style.transform = "";
-      });
-    });
-  }
-
-  /* ---------- Cursor glow (fine pointers only) ---------- */
-  if (finePointer && !reduceMotion) {
-    var glow = doc.createElement("div");
-    glow.className = "glow";
-    glow.setAttribute("aria-hidden", "true");
-    doc.body.appendChild(glow);
-    var gx = 0, gy = 0, tx = 0, ty = 0, raf = null;
-    window.addEventListener("pointermove", function (e) {
-      tx = e.clientX; ty = e.clientY;
-      glow.classList.add("on");
-      if (!raf) raf = requestAnimationFrame(follow);
-    }, { passive: true });
-    window.addEventListener("pointerleave", function () { glow.classList.remove("on"); });
-    function follow() {
-      gx += (tx - gx) * 0.14;
-      gy += (ty - gy) * 0.14;
-      glow.style.transform = "translate(" + (gx - 210) + "px," + (gy - 210) + "px)";
-      raf = Math.abs(tx - gx) + Math.abs(ty - gy) > 0.5 ? requestAnimationFrame(follow) : null;
     }
   }
 

@@ -92,7 +92,7 @@ document.querySelectorAll("form[data-wix-form]").forEach(function (formEl, n) {
     h += fields.map(function (f) { return fieldHtml(form, f, s, uid); }).join("");
     h += '<div class="form-status" role="status" aria-live="polite"></div><div class="btn-row" style="margin-top:6px">';
     if (s.step > 0) h += '<button class="btn btn-ghost" type="button" data-prev>' + esc(form.previousText || "Back") + "</button>";
-    h += '<button class="btn btn-primary" type="submit" data-go>' + esc(last ? form.submitText || submitLabel : form.nextText || "Next") + ' <span class="arrow" aria-hidden="true">&rarr;</span></button></div>';
+    h += '<button class="btn btn-primary" type="submit" data-go>' + esc(last ? form.submitText || submitLabel : form.nextText || "Next") + '</button></div>';
     formEl.innerHTML = h;
   }
 

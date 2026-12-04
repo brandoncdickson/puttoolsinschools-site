@@ -57,7 +57,7 @@ function registration(ev) {
   if (ev.registrationPaused) { regEl.innerHTML = '<p class="event-status">RSVPs are paused for now.</p>'; return; }
   if (!ev.registrationOpen) { regEl.hidden = true; return; }
   if (ev.registrationType === "EXTERNAL") {
-    regEl.innerHTML = '<a class="btn btn-primary" href="' + esc(ev.externalUrl) + '">Register <span class="arrow" aria-hidden="true">&rarr;</span></a>';
+    regEl.innerHTML = '<a class="btn btn-primary" href="' + esc(ev.externalUrl) + '">Register</a>';
     return;
   }
   if (ev.registrationType !== "RSVP") { regEl.hidden = true; return; }
@@ -108,7 +108,7 @@ function rsvp(ev) {
     html += '<div class="field"><label for="rsvp-guests">' + esc(g.label || "Guests") + '</label><select id="rsvp-guests" data-guests>' + opts + "</select></div><div data-guest-names></div>";
   }
   html += '<div class="form-status" role="status" aria-live="polite"></div><div class="btn-row" style="margin-top:6px">' +
-    '<button class="btn btn-primary" type="submit" data-rsvp="yes">' + (ev.waitlistOnly ? "Join waitlist" : "RSVP") + ' <span class="arrow" aria-hidden="true">&rarr;</span></button>' +
+    '<button class="btn btn-primary" type="submit" data-rsvp="yes">' + (ev.waitlistOnly ? "Join waitlist" : "RSVP") + '</button>' +
     (ev.rsvpResponseType === "YES_AND_NO" ? '<button class="btn btn-ghost" type="button" data-rsvp="no">I can\'t make it</button>' : "") + "</div></form>";
   regEl.innerHTML = html;
   var formEl = regEl.querySelector("form");

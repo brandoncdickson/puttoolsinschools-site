@@ -19,7 +19,7 @@ function showLoggedOut(msg) {
   title.textContent = "Member login";
   box.innerHTML = (msg ? '<div class="form-status show warn" role="status">' + esc(msg) + "</div>" : "") +
     '<p class="lead">Log in with the email, Google or Facebook account you use with Put Tools In Schools. New here? You can create an account on the same page.</p>' +
-    '<p style="margin-top:24px"><button class="btn btn-primary" type="button" data-login>Log in <span class="arrow" aria-hidden="true">&rarr;</span></button></p>';
+    '<p style="margin-top:24px"><button class="btn btn-primary" type="button" data-login>Log in</button></p>';
 }
 
 function orderLine(o) {
@@ -63,7 +63,7 @@ async function showMember() {
     (m.loginEmail ? '<p class="small-note">Signed in as ' + esc(m.loginEmail) + "</p>" : "") +
     '<h2 style="margin-top:36px;font-size:1.4rem">Your plans</h2>' + plans +
     '<p class="small-note" style="margin-top:16px">To change or cancel a plan, <a href="contact.html">send us a message</a>.</p>' +
-    '<p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="plans.html">See plans <span class="arrow" aria-hidden="true">&rarr;</span></a>' +
+    '<p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="plans.html">See plans</a>' +
     '<button class="btn btn-ghost" type="button" data-logout>Log out</button></p>';
 }
 

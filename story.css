@@ -13,7 +13,7 @@
 }
 .story-progress span {
   display: block; height: 100%; width: 0%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  background: var(--accent);
 }
 
 /* Each beat sits on top of the last. JS sets --wipe (0 to 1) as it enters. */
@@ -73,14 +73,15 @@
 
 .story-caption {
   display: inline-block;
-  font: 700 .8rem/1 var(--display); letter-spacing: .18em; text-transform: uppercase;
+  font: 600 1rem/1.3 var(--body);
   color: var(--accent-2); margin-bottom: clamp(8px, 2vh, 18px);
 }
+.story-caption .n { color: var(--muted); margin-right: 8px; font-variant-numeric: tabular-nums; }
 
 /* Stacked uppercase headline. Each word lights up as the beat arrives. */
 .story-beat-copy h2 {
   font-size: clamp(1.7rem, min(7.2vw, 9.5vh), 5.8rem);
-  font-weight: 700; line-height: .95; text-transform: uppercase;
+  font-weight: 700; line-height: 1.02; text-transform: uppercase;
   margin-bottom: .4em;
 }
 .story-word {
