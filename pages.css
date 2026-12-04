@@ -107,3 +107,13 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .event-status { margin: 0; font-weight: 600; color: var(--muted); }
 .post-cover img { max-height: 460px; object-fit: cover; }
 .related-title { font-size: 1.4rem; margin: 2.4em 0 1em; }
+
+/* Memberships and sponsorships */
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 28px; }
+.plan-grid .tier { display: flex; flex-direction: column; padding: 28px 26px; }
+.plan-grid .tier h3 { margin: 0; }
+.plan-grid .tier .price { font-size: 2.2rem; }
+.plan-grid .tier p { color: var(--muted); }
+.plan-grid .tier ul { margin: 6px 0 18px; padding-left: 20px; color: var(--muted); }
+.plan-grid .tier .btn { margin-top: auto; align-self: flex-start; }
+.plan-grid .form-status { margin-top: 12px; }
