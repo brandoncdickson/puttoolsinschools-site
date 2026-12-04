@@ -6,6 +6,8 @@
   if (!story) return;
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Phones and small tablets get the stacked layout from story.css, with nothing to drive.
+  var narrow = window.matchMedia ? window.matchMedia("(max-width: 899px)") : { matches: false };
   var beats = Array.prototype.slice.call(story.querySelectorAll(".story-beat"));
   var bar = story.querySelector(".story-progress span");
   var dotsWrap = story.querySelector(".story-dots");
@@ -54,6 +56,7 @@
   function clamp01(v) { return Math.min(Math.max(v, 0), 1); }
 
   function update() {
+    if (narrow.matches) return;
     var rect = story.getBoundingClientRect();
     var total = story.offsetHeight - window.innerHeight;
     var p = clamp01(-rect.top / (total || 1));

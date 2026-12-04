@@ -155,20 +155,34 @@
   .story-end { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)) !important; }
 }
 
-/* Narrow screens: photo on top, text underneath. Keep the last step compact so it clears the photo. */
+/* Narrow screens (phones, small tablets): no pinning. Each step stacks in normal flow,
+   photo on top and its full text underneath, so nothing is cut off by the screen edge
+   or the phone's browser bar. */
 @media (max-width: 899px) {
-  .story-beat:last-child .story-pull { display: none; }
-  .story-end { gap: 8px; margin-top: 0; }
-  .story-end .panel { padding: 12px 16px; border-radius: 16px; }
-  .story-end .panel h4 { margin-bottom: 2px; }
-  .story-end .panel p { display: none; }
-  .story-end .btn-row { margin-top: 8px; gap: 8px; }
-  .story-end .btn-row { flex-wrap: nowrap; }
-  .story-end .btn { --pad: 10px 12px; font-size: .88rem; width: auto; flex: 1 1 0; justify-content: center; white-space: nowrap; }
+  .story { height: auto; }
+  .story-stage { position: relative; height: auto; overflow: visible; }
+  .story-progress, .story-dots { display: none; }
+  .story-beat, .js .story-beat {
+    position: relative; inset: auto; display: block;
+    visibility: visible !important; z-index: auto !important;
+  }
+  .story-beat + .story-beat { border-top: 1px solid var(--line); }
+  .story-beat-bg { clip-path: none; }
+  .story-beat-bg img { top: 20px; height: 34vh; height: 34svh; }
+  .story-beat::before {
+    opacity: 1;
+    background: linear-gradient(180deg, rgba(28,31,36,0) 0, rgba(28,31,36,0) calc(34vh + 20px), rgba(28,31,36,.92) calc(34vh + 60px));
+  }
+  .story-beat-copy {
+    max-height: none; opacity: 1; transform: none;
+    padding: calc(34vh + 44px) 0 48px;
+    padding-top: calc(34svh + 44px);
+  }
+  .story-word { color: var(--ink); }
 }
 
 /* Short windows: tighten everything so a whole step fits under the nav bar. */
-@media (max-height: 760px) {
+@media (min-width: 900px) and (max-height: 760px) {
   .story-pull { font-size: 1rem; }
   .story-reply { min-height: 0; font-size: .95rem; margin-bottom: 0; }
   .story-toggle { margin-bottom: 10px; }
@@ -182,7 +196,7 @@
   .story-end .btn-row { margin-top: 10px; gap: 8px; }
   .story-end .btn { --pad: 10px 16px; font-size: .88rem; }
 }
-@media (max-height: 560px) {
+@media (min-width: 900px) and (max-height: 560px) {
   .story-end .panel p { display: none; }
   .story-beat:last-child .story-pull { display: none; }
 }

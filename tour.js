@@ -50,6 +50,9 @@
     var smooth = reduce.matches ? "auto" : "smooth";
     if (pinned) {
       window.scrollTo({ top: tourTop() + i * stepPx(), behavior: smooth });
+    } else if (stacked()) {
+      var top = panels[i].getBoundingClientRect().top + window.pageYOffset - 96;
+      window.scrollTo({ top: top, behavior: smooth });
     } else {
       var p = panels[i];
       track.scrollTo({ left: p.offsetLeft - (track.clientWidth - p.offsetWidth) / 2, behavior: smooth });
@@ -80,7 +83,16 @@
     }
   }
 
+  // On phones tour.css stacks the panels in a column.
+  function stacked() { return window.getComputedStyle(track).flexDirection === "column"; }
+
   function updateRail() {
+    if (stacked()) {
+      var best = 0;
+      panels.forEach(function (p, i) { if (p.getBoundingClientRect().top < window.innerHeight * 0.4) best = i; });
+      if (best !== active) setActive(best);
+      return;
+    }
     var mid = track.scrollLeft + track.clientWidth / 2;
     var best = 0, bestD = Infinity;
     panels.forEach(function (p, i) {
@@ -114,9 +126,12 @@
 
   var ticking = false;
   window.addEventListener("scroll", function () {
-    if (!pinned || ticking) return;
+    if (ticking) return;
     ticking = true;
-    window.requestAnimationFrame(function () { updatePinned(); ticking = false; });
+    window.requestAnimationFrame(function () {
+      if (pinned) updatePinned(); else if (stacked()) updateRail();
+      ticking = false;
+    });
   }, { passive: true });
   track.addEventListener("scroll", function () { if (!pinned) updateRail(); }, { passive: true });
   window.addEventListener("resize", layout);

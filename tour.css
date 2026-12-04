@@ -103,6 +103,16 @@
   .tour:not(.is-pinned) .tour-panel .trade-art { max-width: 180px; }
 }
 
+/* Phones: panels stack top to bottom instead of sitting side by side, so every part shows. */
+@media (max-width: 899px) {
+  .tour:not(.is-pinned) .tour-track {
+    flex-direction: column; overflow: visible; scroll-snap-type: none;
+    gap: 16px; padding: 4px var(--gutter) 12px;
+  }
+  .tour:not(.is-pinned) .tour-panel { flex: none; width: 100%; }
+  .tour:not(.is-pinned) .tour-tabs { flex-wrap: wrap; overflow: visible; border-radius: 22px; }
+}
+
 /* ---------- Photos in the tour ---------- */
 .tour-panel .card-photo {
   display: block; width: calc(100% + 44px); max-width: none; margin: -22px -22px 16px;
