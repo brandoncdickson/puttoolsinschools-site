@@ -70,7 +70,7 @@
     var tio = new IntersectionObserver(function (entries) {
       live = entries[0].isIntersecting;
       if (live) cut(); else current = -1;
-    }, { threshold: 0.2 });
+    }, { threshold: 0, rootMargin: "-20% 0px -20% 0px" });
     tio.observe(tour);
   });
 })();
