@@ -525,3 +525,15 @@ body, .muted-bg {
 .board .member:nth-child(4n+3) .avatar { background: var(--accent-2); color: #1a1a1d; }
 .board .member:nth-child(4n+4) .avatar { background: var(--accent-4); }
 .cta-band { border-top: 4px solid var(--accent-2); }
+
+/* ---------- Home hero: round logo on the photo's corner (home page only) ---------- */
+.hero .hero-photo { margin-bottom: 40px; margin-left: 40px; }
+.hero .hero-emblem {
+  position: absolute; left: -40px; bottom: -40px; width: clamp(150px, 14vw, 190px); aspect-ratio: 1; border-radius: 50%;
+  background: #fff; display: grid; place-items: center; border: 4px solid var(--accent-2);
+}
+.hero .hero-emblem img { width: 78%; height: auto; border: 0; border-radius: 0; max-height: none; }
+@media (max-width: 899px) {
+  .hero .hero-photo { margin-left: 0; margin-bottom: 52px; }
+  .hero .hero-emblem { width: 120px; left: 12px; bottom: -52px; }
+}
