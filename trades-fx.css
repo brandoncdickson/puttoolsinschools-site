@@ -1,0 +1,58 @@
+/* Put Tools In Schools: trades-themed transitions.
+   Three small touches, each under half a second, all solid color:
+   1. Tape measure: a gold tape pulls out across the top of the page as you scroll.
+   2. Dimension line: a drafting line draws in under section headings.
+   3. Saw cut: a straight cut line runs across a program panel when it comes up.
+   All three are off for people who ask their device to reduce motion. */
+
+/* ---------- 1. Tape measure ---------- */
+.fx-tape {
+  position: fixed; top: 0; left: 0; z-index: 60; height: 7px; width: 0;
+  pointer-events: none;
+  background-color: var(--accent-2);
+  /* Tick marks: short every 8px, long every 40px */
+  background-image:
+    linear-gradient(90deg, #1c1f24 1px, transparent 1px),
+    linear-gradient(90deg, #1c1f24 1px, transparent 1px);
+  background-size: 8px 3px, 40px 7px;
+  background-repeat: repeat-x;
+  background-position: 0 0, 0 0;
+}
+/* The metal hook at the end of the tape */
+.fx-tape::after {
+  content: ""; position: absolute; right: -3px; top: 0; width: 3px; height: 11px;
+  background: var(--accent-3);
+}
+
+/* ---------- 2. Dimension line under headings ---------- */
+.fx-dim {
+  display: block; position: relative; width: 112px; height: 11px; margin-top: 16px;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .45s cubic-bezier(.45, 0, .2, 1) .12s;
+}
+.fx-dim.is-center { margin-inline: auto; }
+.fx-dim::before {
+  /* The line itself */
+  content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 1px; background: var(--accent-3);
+}
+.fx-dim::after {
+  /* End ticks, like the stops on a drafting dimension */
+  content: ""; position: absolute; inset: 0;
+  border-left: 1px solid var(--accent-3); border-right: 1px solid var(--accent-3);
+}
+.fx-dim.drawn { clip-path: inset(0 0 0 0); }
+
+/* ---------- 3. Saw cut across program panels ---------- */
+.tour-panel > .wrap { position: relative; }
+.tour-panel > .wrap::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -18px; height: 2px;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: left center;
+}
+.tour-panel.fx-cut > .wrap::before { transform: scaleX(1); transition: transform .4s cubic-bezier(.45, 0, .2, 1); }
+
+/* ---------- Reduce motion: none of the above ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fx-tape, .fx-dim { display: none !important; }
+  .tour-panel > .wrap::before { display: none; }
+}
