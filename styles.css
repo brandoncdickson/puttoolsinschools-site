@@ -462,12 +462,21 @@ details.faq p { margin: 14px 0 0; max-width: 70ch; }
 /* ---------- Board ---------- */
 .board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 50px; }
 .member { padding: 24px 18px; border-radius: 20px; border: 1px solid var(--line); background: var(--bg-2); text-align: center; }
+/* Board photos: every avatar is the same 88px circle with the same solid gold ring.
+   Photos are cropped square and fill the circle; initials sit in the same circle. */
 .avatar {
-  width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center;
-  font: 700 1.2rem/1 var(--display); color: #fff; background: var(--deep);
+  box-sizing: border-box; flex: none;
+  width: 88px; height: 88px; min-width: 88px; aspect-ratio: 1 / 1;
+  margin: 0 auto 16px; border-radius: 50%; overflow: hidden;
+  border: 3px solid var(--accent-2);
+  display: grid; place-items: center;
+  font: 700 1.45rem/1 var(--display); color: #fff; background: var(--deep);
 }
-.avatar.has-photo { position: relative; overflow: hidden; }
-.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.avatar.has-photo { display: block; font-size: 0; color: transparent; background: var(--bg-3); }
+.avatar img {
+  display: block; width: 100%; height: 100%; aspect-ratio: 1 / 1;
+  border-radius: 50%; object-fit: cover; object-position: 50% 30%;
+}
 .member h3 { font-size: 1.02rem; margin: 0 0 6px; }
 .member .role { display: block; font: 500 0.9rem/1.3 var(--body); color: var(--accent-2); }
 .member p { margin: 8px 0 0; font-size: 0.88rem; }
@@ -521,9 +530,8 @@ body, .muted-bg {
 .error-code { color: var(--accent); }
 .date-tile { background: rgba(var(--accent-rgb), .14); border-color: rgba(var(--accent-rgb), .45); }
 .tier.featured { background: rgba(var(--accent-rgb), .08); }
-.board .member:nth-child(4n+2) .avatar { background: var(--accent); }
-.board .member:nth-child(4n+3) .avatar { background: var(--accent-2); color: #1a1a1d; }
-.board .member:nth-child(4n+4) .avatar { background: var(--accent-4); }
+.board .member:nth-child(3n+2) .avatar:not(.has-photo) { background: var(--accent); }
+.board .member:nth-child(3n+3) .avatar:not(.has-photo) { background: var(--accent-4); }
 .cta-band { border-top: 4px solid var(--accent-2); }
 
 /* ---------- Home hero: round logo on the photo's corner (home page only) ---------- */
