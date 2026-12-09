@@ -35,14 +35,15 @@
     d.setAttribute("aria-hidden", "true");
     if (window.getComputedStyle(h).textAlign === "center") d.classList.add("is-center");
     h.insertAdjacentElement("afterend", d);
-    dims.push(d);
+    dims.push(h);
   });
   var dio = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add("drawn"); dio.unobserve(e.target); }
+      // Watch the heading, not the line: a clipped line never counts as visible.
+      if (e.isIntersecting) { e.target.nextElementSibling.classList.add("drawn"); dio.unobserve(e.target); }
     });
-  }, { threshold: 1, rootMargin: "0px 0px -12% 0px" });
-  dims.forEach(function (d) { dio.observe(d); });
+  }, { threshold: 0.6, rootMargin: "0px 0px -12% 0px" });
+  dims.forEach(function (h) { dio.observe(h); });
 
   /* ---------- 3. Saw cut when a program panel comes up ---------- */
   doc.querySelectorAll("[data-tour]").forEach(function (tour) {
